@@ -66,14 +66,23 @@
   --rift-core: polygon(48% 5%, 55% 21%, 43% 30%, 52% 41%, 42% 55%, 54% 60%,
     50% 77%, 57% 93%, 53% 77%, 61% 60%, 45% 54%, 61% 40%, 47% 30%, 57% 19%);
 }
-.dove-rift::before, .dove-rift::after {
+.dove-rift::before, .rift-wall, .dove-rift::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 .dove-rift::before {
-  background: linear-gradient(100deg, #3a79bd, #abd6ef 34%, #f1f9ff 48%, #b5def5 63%, #427cbd);
+  background:
+    radial-gradient(ellipse at 43% 45%, #f3fbff 0%, #a6dafc 18%, transparent 54%),
+    linear-gradient(145deg, #325e9a 12%, #a9d8f3 33%, #eaf7ff 48%, #4f8aca 71%, #354077 90%);
   clip-path: var(--rift-edge);
+}
+.rift-wall {
+  /* The lit inner edge and the cooler opposite wall frame the darker opening. */
+  background:
+    linear-gradient(28deg, #010313b3 13%, transparent 40%, #9ecfff45 74%, #d8eeffb0),
+    linear-gradient(103deg, #172b60 22%, #5a8bc2 39%, #213a7d 50%, #121538 58%, #344183 72%);
+  clip-path: var(--rift-core);
 }
 .dove-rift::after {
   background:
@@ -89,9 +98,11 @@
     radial-gradient(circle 2px at 53% 56%, #82c6ff 20%, transparent 100%),
     radial-gradient(circle 2px at 47% 64%, #e7f5ff 20%, transparent 100%),
     radial-gradient(circle 1.5px at 56% 76%, #bbe1ff 20%, transparent 100%),
-    radial-gradient(ellipse at 50% 47%, #2756a8 0%, #101c41 27%, transparent 58%),
-    linear-gradient(165deg, #123f83, #02040d 35%, #02040d 68%, #174f9d);
+    radial-gradient(ellipse 30% 22% at 51% 32%, #1d3976 0%, #121837 50%, transparent 100%),
+    radial-gradient(ellipse 36% 28% at 57% 67%, #272355 0%, transparent 100%),
+    linear-gradient(158deg, #0d1433, #020410 39%, #050617 69%, #131b43);
   clip-path: var(--rift-core);
+  transform: translate(.5%, .35%) scale(.87, .94);
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}
