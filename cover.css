@@ -34,8 +34,8 @@
   inset: 0;
   opacity: 0;
   background:
-    radial-gradient(ellipse 62% 64% at 50% 47%, #182327ed 0%, #2d3d49c2 44%, #43525e65 67%, transparent 100%),
-    radial-gradient(ellipse 36% 21% at 63% 36%, #9eafbc65, transparent 100%);
+    radial-gradient(ellipse 62% 64% at 50% 47%, #24182fed 0%, #39304ac2 44%, #55445c65 67%, transparent 100%),
+    radial-gradient(ellipse 36% 21% at 63% 36%, #d8af6a65, transparent 100%);
 }
 .dove-rift {
   position: absolute;
@@ -88,11 +88,11 @@
 .rift-pull {
   opacity: 0;
   background:
-    radial-gradient(ellipse 5% 10% at center, #02070de8 24%, #12324788 58%, transparent 100%),
-    radial-gradient(ellipse 3.2% 1% at 13% 26%, #e0f6ffbf, transparent 100%),
-    radial-gradient(ellipse 4% 1.2% at 88% 68%, #bcf0ffba, transparent 100%),
-    radial-gradient(ellipse 2% .8% at 26% 68%, #8acaffba, transparent 100%),
-    radial-gradient(ellipse 2.6% .8% at 74% 31%, #d0edffc4, transparent 100%);
+    radial-gradient(ellipse 5% 10% at center, #0e0718e8 24%, #3d235688 58%, transparent 100%),
+    radial-gradient(ellipse 3.2% 1% at 13% 26%, #fff0cfbf, transparent 100%),
+    radial-gradient(ellipse 4% 1.2% at 88% 68%, #f0cd8cba, transparent 100%),
+    radial-gradient(ellipse 2% .8% at 26% 68%, #c5a0efba, transparent 100%),
+    radial-gradient(ellipse 2.6% .8% at 74% 31%, #e7c28dc4, transparent 100%);
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}

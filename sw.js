@@ -1,4 +1,4 @@
-const CACHE_NAME = 'homily-notes-v126';
+const CACHE_NAME = 'homily-notes-v127';
 const APP_SHELL = [
   './',
   './index.html',
