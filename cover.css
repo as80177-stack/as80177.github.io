@@ -111,11 +111,11 @@
     radial-gradient(ellipse 2.6% .8% at 74% 31%, #e7c28dc4, transparent 100%);
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}
+.entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity}
 .dove-1{z-index:3}.dove-2{z-index:2}.dove-3{z-index:1}
 .dove-soar{width:100%;height:100%;transform-origin:50% 60%}
-.dove-sprite{position:relative;width:100%;height:100%;isolation:isolate}
-.dove-pose{position:absolute;inset:0;overflow:hidden;opacity:0;mix-blend-mode:plus-lighter;will-change:opacity}
+.dove-sprite{position:relative;width:100%;height:100%}
+.dove-pose{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
 .dove-pose:first-child{opacity:1}
 .dove-art{display:block;width:600%;max-width:none;height:100%;object-fit:fill;pointer-events:none}
 .dove-1 .dove-soar{transform:scaleX(-1)}
