@@ -144,8 +144,12 @@
           birds: flights.map(path => ({delay: path.delay, period: path.wingBeat, duration: 2700, pan: path.pan, strokePhase: .35}))
         }}));
       }
+      const rifts = [...door.querySelectorAll('.dove-rift')];
       const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).map((dove, index) => {
         const path = flights[index];
+        const rift = rifts[index];
+        const originX = rift.offsetLeft - dove.offsetLeft;
+        const originY = rift.offsetTop - dove.offsetTop;
         // Blend adjacent anatomical poses instead of stepping/cutting frames.
         // One slow continuous stroke and recovery; no skipped reverse poses.
         const poses = [[0,0],[1,.18],[2,.36],[3,.54],[4,.72],[5,.87],[0,1]];
@@ -171,7 +175,7 @@
           // Perspective approach: each unit of forward travel grows more visible.
           const scale = .1 / (1 - .895 * progress);
           const opacity = smoothStep(progress / .14) * (1 - smoothStep((progress - .82) / .18));
-          const position = `translate(-50%,-50%) translate(${x.toFixed(4)}vw,${y.toFixed(4)}vh)`;
+          const position = `translate(-50%,-50%) translate(${originX}px,${originY}px) translate(${x.toFixed(4)}vw,${y.toFixed(4)}vh)`;
           return {
             opacity, offset: progress,
             transform: `${position} scale(${scale.toFixed(5)}) rotate(${facing.toFixed(3)}deg)`
@@ -179,20 +183,20 @@
         });
         return animate(dove, route, {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'});
       });
-      const riftFlights = doveFlights.length ? [...door.querySelectorAll('.dove-rift')].map((rift, index) => {
-        // Each bird opens a separate silhouette, which closes in place.
+      const riftFlights = doveFlights.length ? rifts.map((rift, index) => {
+        // Open the rift before its bird appears and keep it open through takeoff.
         const angle = [-39, 38, -8][index];
         const riftFrames = [
           {offset: 0, width: .018, height: .76, opacity: 0, easing: 'cubic-bezier(.16,1,.3,1)'},
           {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
-          {offset: .34, width: .9, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
-          {offset: .9, width: .035, height: .99, opacity: .92, easing: 'ease-out'},
+          {offset: .48, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
+          {offset: .94, width: .035, height: .99, opacity: .92, easing: 'ease-out'},
           {offset: 1, width: .008, height: .95, opacity: 0}
         ].map(({width, height, ...frame}) => ({
           ...frame,
           transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${width},${height})`
         }));
-        return animate(rift, riftFrames, {duration: 2500, delay: flights[index].delay + 110, fill: 'both'});
+        return animate(rift, riftFrames, {duration: 2950, delay: flights[index].delay - 390, fill: 'both'});
       }) : [];
       await Promise.all([
         ...doveFlights,
