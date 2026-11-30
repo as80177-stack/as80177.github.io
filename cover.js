@@ -187,7 +187,8 @@
         // Open the rift before its bird appears and keep it open through takeoff.
         const angle = [-39, 38, -8][index];
         const riftFrames = [
-          {offset: 0, width: .018, height: .76, opacity: 0, easing: 'cubic-bezier(.16,1,.3,1)'},
+          {offset: 0, width: .025, height: .12, opacity: 0, easing: 'cubic-bezier(.2,.75,.3,1)'},
+          {offset: .065, width: .09, height: .89, opacity: .95, easing: 'cubic-bezier(.16,1,.3,1)'},
           {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
           {offset: .48, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
           {offset: .94, width: .035, height: .99, opacity: .92, easing: 'ease-out'},

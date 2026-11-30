@@ -23,8 +23,8 @@
 .dove-rift {
   position: absolute;
   top: 43%;
-  height: 77vh;
-  height: 77dvh;
+  height: calc(var(--rift-length) * 1vh);
+  height: calc(var(--rift-length) * 1dvh);
   opacity: 0;
   pointer-events: none;
   filter: drop-shadow(0 0 6px #8ed6ff) drop-shadow(0 0 22px #246edc);
@@ -32,6 +32,7 @@
 .rift-left {
   left: 33%;
   width: min(60vw, 32rem);
+  --rift-length: 82;
   --rift-edge: polygon(54% 0, 43% 18%, 55% 25%, 28% 48%, 43% 50%, 34% 66%,
     53% 73%, 43% 100%, 65% 72%, 53% 61%, 76% 45%, 58% 39%, 64% 24%, 52% 17%);
   --rift-core: polygon(53% 4%, 46% 18%, 57% 25%, 34% 46%, 48% 49%, 39% 65%,
@@ -39,16 +40,18 @@
 }
 .rift-right {
   left: 68%;
-  width: min(67vw, 36rem);
+  width: min(79vw, 41rem);
+  --rift-length: 72;
   --rift-edge: polygon(68% 0, 51% 20%, 66% 33%, 39% 41%, 46% 52%, 25% 63%,
     41% 78%, 34% 100%, 55% 81%, 51% 69%, 70% 54%, 58% 48%, 81% 32%, 59% 19%);
   --rift-core: polygon(65% 5%, 55% 20%, 69% 33%, 44% 42%, 50% 53%, 31% 63%,
     44% 78%, 38% 93%, 51% 81%, 47% 68%, 65% 54%, 53% 48%, 75% 32%, 56% 19%);
 }
 .rift-center {
-  top: 36%;
+  top: 45%;
   left: 50%;
-  width: min(46vw, 25rem);
+  width: min(39vw, 21rem);
+  --rift-length: 91;
   --rift-edge: polygon(45% 0, 52% 21%, 38% 30%, 48% 41%, 37% 56%, 50% 61%,
     47% 78%, 59% 100%, 56% 77%, 65% 59%, 49% 53%, 65% 40%, 51% 30%, 60% 19%);
   --rift-core: polygon(48% 5%, 55% 21%, 43% 30%, 52% 41%, 42% 55%, 54% 60%,
