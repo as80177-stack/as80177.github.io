@@ -40,107 +40,47 @@
 .dove-rift {
   position: absolute;
   top: 43%;
-  height: calc(var(--rift-length) * 1vh);
-  height: calc(var(--rift-length) * 1dvh);
+  width: var(--rift-width);
+  height: var(--rift-height);
   opacity: 0;
   pointer-events: none;
-  filter: blur(.65px) drop-shadow(0 0 4px #d5ebf274) drop-shadow(0 0 15px #7293a865);
 }
 .rift-left {
   left: 33%;
-  width: min(60vw, 32rem);
-  --rift-tilt: -28deg;
-  --rift-length: 82;
-  --rift-edge-start: 54% 0;
-  --rift-edge-points: 54% 0, 48% 12%, 49% 14%, 43% 18%, 55% 25%, 39% 37%, 41% 38%,
-    28% 48%, 43% 50%, 35% 60%, 37% 61%, 34% 66%, 53% 73%, 43% 100%, 56% 82%,
-    55% 80%, 65% 72%, 53% 61%, 66% 51%, 69% 51%, 76% 45%, 58% 39%, 61% 31%, 64% 24%, 52% 17%;
-  --rift-branches: polygon(evenodd, 57% 20%, 78% 15%, 74% 13%, 96% 5%, 76% 13%, 80% 15.5%, 57% 20.5%, 57% 20%,
-    65% 47%, 81% 48%, 86% 45%, 100% 43%, 87% 45.5%, 82% 48.8%, 65% 47.6%, 65% 47%,
-    53% 66%, 24% 72%, 19% 79%, 0 83%, 18% 78.4%, 23% 71.5%, 53% 65.5%, 53% 66%, 65% 47%, 57% 20%);
-  --rift-core-start: 53% 4%;
-  --rift-core-points: 53% 4%, 46% 18%, 57% 25%, 34% 46%, 48% 49%, 39% 65%,
-    56% 72%, 47% 93%, 61% 72%, 49% 61%, 69% 46%, 54% 40%, 61% 24%, 49% 18%;
+  --rift-width: min(61vw, 33rem);
+  --rift-height: 82vh;
+  --rift-height: 82dvh;
+  --rift-turn: -103deg;
+  --rift-tilt: -13deg;
 }
 .rift-right {
   left: 68%;
-  width: min(79vw, 41rem);
-  --rift-tilt: 31deg;
-  --rift-length: 72;
-  --rift-edge-start: 68% 0;
-  --rift-edge-points: 68% 0, 59% 13%, 60% 15%, 51% 20%, 66% 33%, 53% 36%, 55% 38%,
-    39% 41%, 46% 52%, 36% 57%, 39% 59%, 25% 63%, 41% 78%, 34% 100%, 45% 89%,
-    46% 86%, 55% 81%, 51% 69%, 64% 59%, 63% 58%, 70% 54%, 58% 48%, 81% 32%, 59% 19%;
-  --rift-branches: polygon(evenodd, 62% 26%, 41% 16%, 33% 19%, 13% 12%, 33% 18.4%, 41% 15.5%, 62% 25.5%, 62% 26%,
-    69% 39%, 80% 41%, 87% 37%, 100% 38%, 88% 37.5%, 80% 41.5%, 69% 39.5%, 69% 39%,
-    44% 63%, 29% 79%, 20% 76%, 6% 90%, 20% 75.5%, 29% 78.4%, 44% 62.5%, 44% 63%, 69% 39%, 62% 26%);
-  --rift-core-start: 65% 5%;
-  --rift-core-points: 65% 5%, 55% 20%, 69% 33%, 44% 42%, 50% 53%, 31% 63%,
-    44% 78%, 38% 93%, 51% 81%, 47% 68%, 65% 54%, 53% 48%, 75% 32%, 56% 19%;
+  --rift-width: min(77vw, 40rem);
+  --rift-height: 74vh;
+  --rift-height: 74dvh;
+  --rift-turn: -67deg;
+  --rift-tilt: 15deg;
+  --rift-mirror: -1;
 }
 .rift-center {
   top: 45%;
   left: 50%;
-  width: min(39vw, 21rem);
-  --rift-tilt: -17deg;
-  --rift-length: 91;
-  --rift-edge-start: 45% 0;
-  --rift-edge-points: 45% 0, 51% 12%, 50% 14%, 52% 21%, 38% 30%, 43% 35%, 42% 36%,
-    48% 41%, 42% 47%, 43% 49%, 37% 56%, 50% 61%, 47% 78%, 59% 100%, 56% 77%,
-    61% 68%, 60% 66%, 65% 59%, 49% 53%, 57% 48%, 56% 46%, 65% 40%, 51% 30%, 60% 19%;
-  --rift-branches: polygon(evenodd, 52% 28%, 69% 21%, 73% 15%, 88% 9%, 74% 15.5%, 70% 21.6%, 52% 28.5%, 52% 28%,
-    48% 50%, 25% 45%, 20% 36%, 2% 31%, 21% 35.5%, 26% 44.5%, 48% 49.4%, 48% 50%,
-    54% 69%, 74% 76%, 76% 85%, 98% 94%, 75% 85.5%, 73% 76.5%, 54% 69.6%, 54% 69%, 48% 50%, 52% 28%);
-  --rift-core-start: 48% 5%;
-  --rift-core-points: 48% 5%, 55% 21%, 43% 30%, 52% 41%, 42% 55%, 54% 60%,
-    50% 77%, 57% 93%, 53% 77%, 61% 60%, 45% 54%, 61% 40%, 47% 30%, 57% 19%;
+  --rift-width: min(45vw, 26rem);
+  --rift-height: 91vh;
+  --rift-height: 91dvh;
+  --rift-turn: -110deg;
+  --rift-tilt: -5deg;
 }
-.rift-depth {
+.rift-art {
   position: absolute;
-  inset: 0;
-  transform: perspective(480px) rotateY(var(--rift-tilt));
-  transform-style: preserve-3d;
-}
-.rift-depth::before, .rift-wall, .rift-branches, .rift-depth::after {
-  position: absolute;
-  inset: 0;
-}
-.rift-depth::before, .rift-depth::after { content: ''; }
-.rift-depth::before {
-  background:
-    radial-gradient(ellipse 18% 9% at 42% 45%, #f2f5f4 0%, #a6c1ce99 30%, transparent 100%),
-    radial-gradient(ellipse 15% 10% at 63% 69%, #d2e0e3 0%, transparent 100%),
-    linear-gradient(145deg, #29343e 12%, #697e89 33%, #b2c5ce 48%, #485c6d 71%, #242d35 90%);
-  /* Repeat the starting points so the even-odd cutout leaves an open rim. */
-  clip-path: polygon(evenodd, var(--rift-edge-points), var(--rift-edge-start),
-    var(--rift-core-points), var(--rift-core-start), var(--rift-edge-start));
-}
-.rift-branches {
-  background: linear-gradient(150deg, transparent 9%, #94b4c57a 25%, #d8e9ebc7 42%, #87a7b96b 61%, transparent 89%);
-  clip-path: var(--rift-branches);
-  transform: translateZ(1px);
-}
-.rift-wall {
-  /* The lit inner edge and the cooler opposite wall frame the darker opening. */
-  background:
-    url('icons/entry-rift-texture.webp'),
-    linear-gradient(28deg, #06090db3 13%, transparent 40%, #a3bbc636 74%, #a9b9c372),
-    linear-gradient(103deg, #1b232b 22%, #4b5f69 39%, #293a44 50%, #111921 58%, #34444e 72%);
-  clip-path: polygon(var(--rift-edge-points));
-  transform: translateZ(-28px);
-}
-.rift-depth::after {
-  background:
-    radial-gradient(circle 1.4px at 53% 26%, #e7f6ff 15%, #9dcde3b0 42%, transparent 100%),
-    radial-gradient(circle 1.7px at 55% 44%, #f0fbff 13%, #9dcde3b0 46%, transparent 100%),
-    radial-gradient(circle 1.2px at 46% 52%, #c3e6fba6 17%, transparent 100%),
-    radial-gradient(circle 1.3px at 54% 69%, #daedffc2 15%, transparent 100%),
-    url('icons/entry-rift-texture.webp'),
-    radial-gradient(ellipse 30% 22% at 51% 32%, #172b36 0%, #101a20 50%, transparent 100%),
-    radial-gradient(ellipse 36% 28% at 57% 67%, #162832 0%, transparent 100%),
-    linear-gradient(158deg, #10171e, #030508 39%, #05080d 69%, #141e27);
-  clip-path: polygon(var(--rift-core-points));
-  transform: translateZ(-25px) scale(.94, .98);
+  top: 50%;
+  left: 50%;
+  width: var(--rift-height);
+  height: var(--rift-width);
+  max-width: none;
+  object-fit: fill;
+  transform: translate(-50%, -50%) perspective(750px) rotateY(var(--rift-tilt))
+    rotate(var(--rift-turn)) scaleX(var(--rift-mirror, 1));
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}

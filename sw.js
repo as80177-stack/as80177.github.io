@@ -1,4 +1,4 @@
-const CACHE_NAME = 'homily-notes-v121';
+const CACHE_NAME = 'homily-notes-v122';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const APP_SHELL = [
   './icons/sacred-heart.webp',
   './christmas-organ.js',
   './cover.css',
-  './icons/entry-rift-texture.webp',
+  './icons/entry-space-rift.webp',
   './icons/church-glass-door-left.webp',
   './icons/church-glass-door-right.webp',
   './icons/entry-dove-flight.webp',

@@ -32,6 +32,7 @@
   let animations = [];
   let artworkReady = false;
   let doveArtworkReady = false;
+  let riftArtworkReady = false;
   let artworkLoading = true;
   const enterLabel = enter.textContent;
   enter.disabled = true;
@@ -48,10 +49,14 @@
       image.addEventListener('error', reject, {once: true});
     });
   }
-  const dovePreparation = Promise.all([...door.querySelectorAll('.dove-art')].map(decodeArtwork))
+  const prepareOptionalArtwork = selector => Promise.all([...door.querySelectorAll(selector)].map(decodeArtwork))
     .then(() => true, () => false);
-  Promise.all([Promise.all(artwork.map(decodeArtwork)), dovePreparation])
-    .then(([, dovesReady]) => { artworkReady = artwork.length === 2; doveArtworkReady = dovesReady; }).catch(() => {
+  Promise.all([Promise.all(artwork.map(decodeArtwork)), prepareOptionalArtwork('.dove-art'), prepareOptionalArtwork('.rift-art')])
+    .then(([, dovesReady, riftsReady]) => {
+      artworkReady = artwork.length === 2;
+      doveArtworkReady = dovesReady;
+      riftArtworkReady = riftsReady;
+    }).catch(() => {
     // If the image cannot load, allow entry directly instead of a half-drawn door.
     enter.title = '開門圖案暫時無法載入，仍可進入聖經金句。';
   }).finally(() => {
@@ -149,8 +154,8 @@
       const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).map((dove, index) => {
         const path = flights[index];
         const rift = rifts[index];
-        const originX = rift.offsetLeft - dove.offsetLeft;
-        const originY = rift.offsetTop - dove.offsetTop;
+        const originX = riftArtworkReady ? rift.offsetLeft - dove.offsetLeft : 0;
+        const originY = riftArtworkReady ? rift.offsetTop - dove.offsetTop : 0;
         // Blend adjacent anatomical poses instead of stepping/cutting frames.
         // One slow continuous stroke and recovery; no skipped reverse poses.
         const poses = [[0,0],[1,.18],[2,.36],[3,.54],[4,.72],[5,.87],[0,1]];
@@ -184,7 +189,7 @@
         });
         return animate(dove, route, {duration: flightDuration, delay: path.delay, easing: 'linear', fill: 'both'});
       });
-      const riftFlights = doveFlights.length ? rifts.map((rift, index) => {
+      const riftFlights = doveFlights.length && riftArtworkReady ? rifts.map((rift, index) => {
         // Open the rift before its bird appears and keep it open through takeoff.
         const angle = [-39, 38, -8][index];
         const riftFrames = [
