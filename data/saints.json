@@ -19,6 +19,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "three-archangels",
+      "name": "三大總領天使",
+      "display_name": "三大總領天使資料夾",
+      "homilies": [
+        {
+          "title": "三大總領天使",
+          "content": "天主教的《宗徒信經》宣認天主是「天地萬物的創造者」，《尼西亞信經》則更明確地說，祂是「天地萬物，無形有形的創造者」。\n\n第四屆拉特朗大公會議（1215 年）的信仰宣言指出，天主在時間之初，從無中創造了精神界和物質界，也就是天使和大地。其後，祂創造了兼有靈魂與肉身的人，彷彿一個小宇宙。\n\n天使的存在是一項信理。聖經通常把這些沒有肉身的受造神體稱為天使。聖經和聖傳都清楚見證了他們的存在。\n\n天使是誰呢？\n\n聖奧斯定說：「『天使』這個名稱指的是他們的職務；若問他們的本性，那就是『神體』。若問他們的職務，那就是『天使』。」天使全然是天主的侍從和使者。耶穌說：「他們的天使在天上，常見我在天之父的面。」（瑪竇福音 18:10）\n\n最後，教會把三位總領天使的慶日訂在 9 月 29 日，讓信友也能請他們代禱。聖彌額爾在聖經中出現十多次，《默示錄》尤其提到：「彌額爾和他的天使與那龍交戰。」他的名字意為「誰能像天主？」聖加俾額爾的名字有「天主的人」和「天主的力量」之意。他在新約中向匝加利亞顯現，也是向瑪利亞預報耶穌誕生的天使。聖辣法耳的名字意為「天主的醫治」，他出現在《多俾亞傳》中。",
+          "original_language": "en",
+          "year_annotation": 2023,
+          "uploaded_at": "2026-11-30T17:30:34+08:00",
+          "translations": {
+            "en": {
+              "title": "The Three Archangels",
+              "content": "The Apostle's Creed in the Catholic tradition acknowledges God as the \"Creator of heaven and earth,\" while the Nicene Creed explains: \"maker of heaven and earth, and of all things visible and invisible.\"\n\nThe Fourth Lateran Council’s (1215) profession of faith affirms that \"at the beginning of time, God created spiritual and material beings from nothing, that is, angels and the earth. Afterward, He created human beings, with both soul and body, as the microcosm. \"\n\nThe existence of angels is a truth of faith. These bodiless spiritual creatures are generally referred to as angels in the Bible. Their existence is a truth of faith, as clearly evidenced in the Scriptures and Sacred Tradition.\n\nWho are the angels?\n\nSt. Augustine speaks of angels, saying: \"The term 'angel' refers to their duty, not their nature. If you seek the name of their nature, it is 'spirit'; if you seek their duty, it is 'angel. Seen in their entire essence, angels are attendants and messengers of God. Since \" their angels in heaven are continually in the presence of my Father in heaven \" (Matthew 18:10).\n\nLastly, the Church sets the celebration of the three Archangels on September 29th, also for the faithful to ask for their intercession. Saint Michael appears more than ten times in the Bible, especially in the Revelation where it mentions \"Michael and his angels fought against the dragon.\" His name means \"Who is like God.\" Saint Gabriel, meaning \"God's man\" and \"God's strength,\" appears in the New Testament, showing himself to Zechariah and is also the angel who announced the birth of Jesus to Mary. Saint Raphael, meaning \"God’s Remedy,\" is mentioned in the Book of Tobit."
+            }
+          }
+        }
+      ]
     }
   ]
 }
