@@ -180,6 +180,13 @@
       });
       await Promise.all([
         ...doveFlights,
+        animate(door.querySelector('.door-rift'), [
+          {opacity: 0, transform: 'scale(.045,.18)', offset: 0},
+          {opacity: .78, transform: 'scale(.12,.68)', offset: .24},
+          {opacity: 1, transform: 'scale(.65,.95)', offset: .52},
+          {opacity: .78, transform: 'scale(1,1.02)', offset: .76},
+          {opacity: 0, transform: 'scale(1.28,1.08)', offset: 1}
+        ], {duration: 2350, delay: 230, easing, fill: 'both'}),
         animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-right'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-gateway'), [{transform: 'scale(1)'}, {transform: 'scale(1.08)'}], {duration: 4100, easing}),
