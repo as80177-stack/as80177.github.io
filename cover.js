@@ -204,20 +204,23 @@
           ...frame,
           transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${width},${height})`
         }));
-        // Pull both ends inward as the soft mask narrows around the artwork's seam.
+        // Keep the artwork and glints static; move their layers with transforms.
+        const projection = 'var(--rift-projection)';
+        const contract = (length, width) =>
+          `${projection} rotate(12deg) scale(${length},${width}) rotate(-12deg)`;
         const closingFrames = [
-          {offset: 0, '--rift-band': '70%', '--rift-draw': '1'},
-          {offset: .54, '--rift-band': '70%', '--rift-draw': '1', easing: 'cubic-bezier(.35,0,.7,.6)'},
-          {offset: .94, '--rift-band': '.7%', '--rift-draw': '.54', easing: 'ease-out'},
-          {offset: 1, '--rift-band': '0%', '--rift-draw': '.4'}
+          {offset: 0, transform: contract(1, 1), opacity: 1},
+          {offset: .54, transform: contract(1, 1), opacity: 1, easing: 'cubic-bezier(.35,0,.7,.6)'},
+          {offset: .94, transform: contract(.54, .07), opacity: .8, easing: 'ease-out'},
+          {offset: 1, transform: contract(.4, .025), opacity: 0}
         ];
         const timing = {duration: 2900, delay: flights[index].delay - 390, fill: 'both'};
         const pullFrames = [
-          {offset: 0, opacity: 0, '--pull-distance': '1'},
-          {offset: .54, opacity: 0, '--pull-distance': '1'},
-          {offset: .7, opacity: .78, '--pull-distance': '.76', easing: 'cubic-bezier(.38,.06,.64,1)'},
-          {offset: .92, opacity: .48, '--pull-distance': '.12', easing: 'ease-out'},
-          {offset: 1, opacity: 0, '--pull-distance': '0'}
+          {offset: 0, opacity: 0, transform: `${projection} scale(1)`},
+          {offset: .54, opacity: 0, transform: `${projection} scale(1)`},
+          {offset: .7, opacity: .78, transform: `${projection} scale(.76)`, easing: 'cubic-bezier(.38,.06,.64,1)'},
+          {offset: .92, opacity: .48, transform: `${projection} scale(.12)`, easing: 'ease-out'},
+          {offset: 1, opacity: 0, transform: `${projection} scale(.02)`}
         ];
         return Promise.all([
           animate(rift, riftFrames, timing),

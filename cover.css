@@ -71,21 +71,6 @@
   --rift-turn: -110deg;
   --rift-tilt: -5deg;
 }
-@property --rift-band {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 70%;
-}
-@property --rift-draw {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
-@property --pull-distance {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
 .rift-art, .rift-pull {
   position: absolute;
   top: 50%;
@@ -95,29 +80,19 @@
   max-width: none;
   --rift-projection: translate(-50%, -50%) perspective(750px) rotateY(var(--rift-tilt))
     rotate(var(--rift-turn)) scaleX(var(--rift-mirror, 1));
+  transform: var(--rift-projection);
 }
 .rift-art {
   object-fit: fill;
-  --rift-band: 70%;
-  --rift-draw: 1;
-  --rift-feather: min(16%, calc(1% + var(--rift-band) * .6));
-  mask-image: linear-gradient(192deg,
-    transparent calc(44% - var(--rift-band) - var(--rift-feather)),
-    #000 calc(44% - var(--rift-band)),
-    #000 calc(44% + var(--rift-band)),
-    transparent calc(44% + var(--rift-band) + var(--rift-feather)));
-  transform: var(--rift-projection) scaleX(var(--rift-draw));
 }
 .rift-pull {
-  --pull-distance: 1;
   opacity: 0;
-  transform: var(--rift-projection);
   background:
-    radial-gradient(ellipse 5% 10% at 50% 44%, #02070de8 24%, #12324788 58%, transparent 100%),
-    radial-gradient(ellipse 3.2% 1% at calc(50% - 37% * var(--pull-distance)) calc(44% - 24% * var(--pull-distance)), #e0f6ffbf, transparent 100%),
-    radial-gradient(ellipse 4% 1.2% at calc(50% + 38% * var(--pull-distance)) calc(44% + 18% * var(--pull-distance)), #bcf0ffba, transparent 100%),
-    radial-gradient(ellipse 2% .8% at calc(50% - 24% * var(--pull-distance)) calc(44% + 18% * var(--pull-distance)), #8acaffba, transparent 100%),
-    radial-gradient(ellipse 2.6% .8% at calc(50% + 24% * var(--pull-distance)) calc(44% - 19% * var(--pull-distance)), #d0edffc4, transparent 100%);
+    radial-gradient(ellipse 5% 10% at center, #02070de8 24%, #12324788 58%, transparent 100%),
+    radial-gradient(ellipse 3.2% 1% at 13% 26%, #e0f6ffbf, transparent 100%),
+    radial-gradient(ellipse 4% 1.2% at 88% 68%, #bcf0ffba, transparent 100%),
+    radial-gradient(ellipse 2% .8% at 26% 68%, #8acaffba, transparent 100%),
+    radial-gradient(ellipse 2.6% .8% at 74% 31%, #d0edffc4, transparent 100%);
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}
