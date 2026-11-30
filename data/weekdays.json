@@ -763,7 +763,22 @@
         {
           "id": "friday",
           "label": "星期五",
-          "homilies": []
+          "homilies": [
+            {
+              "title": "讓天主的話結出果實（瑪竇福音 13:18–23）",
+              "content": "這段福音講的是撒種的比喻。種子代表天國的訊息，也就是福音的教導。不同的土壤象徵人的內心，以及人是否願意接納天主的話。種子落在不同的土壤裡，結果也不一樣。\n\n路旁的土地代表聽見主的話，心裡卻缺少真誠敬意的人。他們的心像踩硬了的土地。正如主所說，他們有耳朵，卻聽不進去，因為他們沒有用心領受。魔鬼很快便用其他事情分散他們的注意力，例如天氣、食物或當下的感受，使他們無暇默想天主的話，結果結不出果實。\n\n石頭地代表內心剛硬、固執的人。他們聽見主的話，當下甚至欣然接受，可是一回到原本的生活，就把天主的話拋在一旁，彷彿什麼也沒改變。由於沒有好好培養信德，他們也結不出果實。\n\n長滿荊棘的土地代表被財富迷惑的人。他們也聽見主的話，但財富的誘惑逐漸把天主的話掩蓋，使它無法紮根、長大，也就結不出真正的果實。\n\n這三種土壤也能幫助我們看見自己在靈修路上的不同階段。到了第四個階段，我們真心聆聽並明白主的話，願意在生活中背起主交給我們的十字架，才會真正有所長進，結出果實。這意味著捨棄自我、抵抗誘惑，並用天主的愛去愛人。如果我們不把自己交託給主，生活中的苦楚仍在，卻只剩下痛苦。\n\n願聖母引領我們，藉著十字架獲得勝利。",
+              "original_language": "en",
+              "year_annotation": 2023,
+              "liturgical_parity": "odd",
+              "uploaded_at": "2026-11-30T16:00:50+08:00",
+              "translations": {
+                "en": {
+                  "title": "Let the Word of God Bear Fruit (Matthew 13:18–23)",
+                  "content": "This passage is basically about the parable of the seed, where the seed represents the message of the kingdom of heaven, that is, the teachings of the Gospel. Different types of soil (heart/willing) receive the seed in different ways:\n\nThe soil by the wayside represents those who hear the Lord's message but lack true devotion. Their hearts are like hard ground, just as the Lord said, they have ears but cannot hear, which is actually because of their lack of devotion. So, the devil quickly distracts them with other things(weather、food or feeling), preventing them from thinking about God's words, and as a result, they can't bear any fruit.\n\nThe rocky ground represents those with hardened and stubborn hearts. They hear the Lord's message and may even receive it with joy at the moment, but once they go back to their worldly ways, they completely disregard God's words as if nothing has changed. Because they don't nurture their faith properly, they can't bear any fruit as a result.\n\nThe soil with thorns represents those who are deceived by wealth. They hear the word of the Lord, but the deceitfulness of riches covers up God's message, preventing it from taking root and growing, leading to the inability to bear genuine fruit.\n\nIn summary, these three parable can also illustrate the three stages of our spiritual journey. However, real progress and merit come in the fourth stage when we truly hear, understand, and act upon the cross that the Lord has given us. It's about abandoning ourselves, resisting temptation, and loving others with God's love. Without dedicating ourselves to the Lord, the sufferings of life persist, but they become meaningless pains.\n\nMay the Blessed Mother guide us to find victory through the cross."
+                }
+              }
+            }
+          ]
         },
         {
           "id": "saturday",
