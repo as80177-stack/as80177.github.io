@@ -191,8 +191,8 @@
           {offset: 0, width: .025, height: .12, opacity: 0, easing: 'ease-in-out'},
           {offset: .065, width: .09, height: .89, opacity: .18, easing: 'ease-in-out'},
           {offset: .13, width: 1, height: 1, opacity: .54, easing: 'ease-in-out'},
-          {offset: .25, width: .99, height: 1, opacity: .88, easing: 'ease-in-out'},
-          {offset: .54, width: .94, height: 1, opacity: .88, easing: 'cubic-bezier(.42,0,.48,1)'},
+          {offset: .25, width: .99, height: 1, opacity: 1, easing: 'ease-in-out'},
+          {offset: .54, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
           {offset: .94, width: .035, height: .99, opacity: .35, easing: 'ease-out'},
           {offset: 1, width: .008, height: .95, opacity: 0}
         ].map(({width, height, ...frame}) => ({
@@ -201,6 +201,14 @@
         }));
         return animate(rift, riftFrames, {duration: 2900, delay: flights[index].delay - 390, fill: 'both'});
       }) : [];
+      if (riftFlights.length) {
+        riftFlights.push(animate(door.querySelector('.rift-atmosphere'), [
+          {opacity: 0, offset: 0},
+          {opacity: .74, offset: .34},
+          {opacity: .6, offset: .66},
+          {opacity: 0, offset: 1}
+        ], {duration: 3600, delay: 750, easing, fill: 'both'}));
+      }
       await Promise.all([
         ...doveFlights,
         ...riftFlights,
