@@ -179,8 +179,9 @@
         });
         return animate(dove, route, {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'});
       });
-      if (doveFlights.length) {
-        // Open with the first visible bird, then narrow the opening before fading the seam.
+      const riftFlights = doveFlights.length ? [...door.querySelectorAll('.dove-rift')].map((rift, index) => {
+        // Each bird opens a separate silhouette, which closes in place.
+        const angle = [-39, 38, -8][index];
         const riftFrames = [
           {offset: 0, width: .018, height: .76, opacity: 0, easing: 'cubic-bezier(.16,1,.3,1)'},
           {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
@@ -189,14 +190,13 @@
           {offset: 1, width: .008, height: .95, opacity: 0}
         ].map(({width, height, ...frame}) => ({
           ...frame,
-          transform: `translate(-50%,-50%) rotate(9deg) scale(${width},${height})`
+          transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${width},${height})`
         }));
-        doveFlights.push(animate(door.querySelector('.dove-rift'), riftFrames, {
-          duration: 3250, delay: flights[0].delay + 110, fill: 'both'
-        }));
-      }
+        return animate(rift, riftFrames, {duration: 2500, delay: flights[index].delay + 110, fill: 'both'});
+      }) : [];
       await Promise.all([
         ...doveFlights,
+        ...riftFlights,
         animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-right'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-gateway'), [{transform: 'scale(1)'}, {transform: 'scale(1.08)'}], {duration: 4100, easing}),

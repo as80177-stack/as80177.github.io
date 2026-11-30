@@ -22,14 +22,37 @@
 .door-sunlight:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#fffef8 0%,#fffdf3eb 9%,#fff4bf8c 17%,#d8f2ff38 28%,transparent 48%)}
 .dove-rift {
   position: absolute;
-  top: 49%;
-  left: 50%;
-  width: min(92vw, 46rem);
-  height: 89vh;
-  height: 89dvh;
+  top: 43%;
+  height: 77vh;
+  height: 77dvh;
   opacity: 0;
   pointer-events: none;
   filter: drop-shadow(0 0 6px #8ed6ff) drop-shadow(0 0 22px #246edc);
+}
+.rift-left {
+  left: 33%;
+  width: min(60vw, 32rem);
+  --rift-edge: polygon(54% 0, 43% 18%, 55% 25%, 28% 48%, 43% 50%, 34% 66%,
+    53% 73%, 43% 100%, 65% 72%, 53% 61%, 76% 45%, 58% 39%, 64% 24%, 52% 17%);
+  --rift-core: polygon(53% 4%, 46% 18%, 57% 25%, 34% 46%, 48% 49%, 39% 65%,
+    56% 72%, 47% 93%, 61% 72%, 49% 61%, 69% 46%, 54% 40%, 61% 24%, 49% 18%);
+}
+.rift-right {
+  left: 68%;
+  width: min(67vw, 36rem);
+  --rift-edge: polygon(68% 0, 51% 20%, 66% 33%, 39% 41%, 46% 52%, 25% 63%,
+    41% 78%, 34% 100%, 55% 81%, 51% 69%, 70% 54%, 58% 48%, 81% 32%, 59% 19%);
+  --rift-core: polygon(65% 5%, 55% 20%, 69% 33%, 44% 42%, 50% 53%, 31% 63%,
+    44% 78%, 38% 93%, 51% 81%, 47% 68%, 65% 54%, 53% 48%, 75% 32%, 56% 19%);
+}
+.rift-center {
+  top: 36%;
+  left: 50%;
+  width: min(46vw, 25rem);
+  --rift-edge: polygon(45% 0, 52% 21%, 38% 30%, 48% 41%, 37% 56%, 50% 61%,
+    47% 78%, 59% 100%, 56% 77%, 65% 59%, 49% 53%, 65% 40%, 51% 30%, 60% 19%);
+  --rift-core: polygon(48% 5%, 55% 21%, 43% 30%, 52% 41%, 42% 55%, 54% 60%,
+    50% 77%, 57% 93%, 53% 77%, 61% 60%, 45% 54%, 61% 40%, 47% 30%, 57% 19%);
 }
 .dove-rift::before, .dove-rift::after {
   content: '';
@@ -38,8 +61,7 @@
 }
 .dove-rift::before {
   background: linear-gradient(100deg, #1878e5, #b4e7ff 34%, #fff 48%, #bdedff 63%, #1d76e9);
-  clip-path: polygon(54% 0, 43% 18%, 55% 25%, 28% 48%, 43% 50%, 34% 66%,
-    53% 73%, 43% 100%, 65% 72%, 53% 61%, 76% 45%, 58% 39%, 64% 24%, 52% 17%);
+  clip-path: var(--rift-edge);
 }
 .dove-rift::after {
   background:
@@ -57,8 +79,7 @@
     radial-gradient(circle 1.5px at 56% 76%, #bbe1ff 20%, transparent 100%),
     radial-gradient(ellipse at 50% 47%, #2756a8 0%, #101c41 27%, transparent 58%),
     linear-gradient(165deg, #123f83, #02040d 35%, #02040d 68%, #174f9d);
-  clip-path: polygon(53% 4%, 46% 18%, 57% 25%, 34% 46%, 48% 49%, 39% 65%,
-    56% 72%, 47% 93%, 61% 72%, 49% 61%, 69% 46%, 54% 40%, 61% 24%, 49% 18%);
+  clip-path: var(--rift-core);
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}
