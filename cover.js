@@ -212,18 +212,27 @@
           {offset: 1, '--rift-band': '0%', '--rift-draw': '.4'}
         ];
         const timing = {duration: 2900, delay: flights[index].delay - 390, fill: 'both'};
+        const pullFrames = [
+          {offset: 0, opacity: 0, '--pull-distance': '1'},
+          {offset: .54, opacity: 0, '--pull-distance': '1'},
+          {offset: .7, opacity: .78, '--pull-distance': '.76', easing: 'cubic-bezier(.38,.06,.64,1)'},
+          {offset: .92, opacity: .48, '--pull-distance': '.12', easing: 'ease-out'},
+          {offset: 1, opacity: 0, '--pull-distance': '0'}
+        ];
         return Promise.all([
           animate(rift, riftFrames, timing),
-          animate(rift.querySelector('.rift-art'), closingFrames, timing)
+          animate(rift.querySelector('.rift-art'), closingFrames, timing),
+          animate(rift.querySelector('.rift-pull'), pullFrames, timing)
         ]);
       }) : [];
       if (riftFlights.length) {
         riftFlights.push(animate(door.querySelector('.rift-atmosphere'), [
           {opacity: 0, offset: 0},
           {opacity: .74, offset: .34},
-          {opacity: .6, offset: .66},
+          {opacity: .6, offset: .62},
+          {opacity: .24, offset: .82},
           {opacity: 0, offset: 1}
-        ], {duration: 3600, delay: 750, easing, fill: 'both'}));
+        ], {duration: 3710, delay: 750, easing, fill: 'both'}));
       }
       await Promise.all([
         ...doveFlights,
