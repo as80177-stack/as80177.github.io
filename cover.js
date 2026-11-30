@@ -218,11 +218,11 @@
           {opacity: .34, offset: .35}, {opacity: .08, offset: .65}, {opacity: 0, offset: 1}
         ], {duration: 4100, easing}),
         animate(door.querySelector('.door-sunlight'), [
-          {opacity: 0, transform: 'scale(.08)', offset: 0},
-          {opacity: .2, transform: 'scale(.36)', offset: .12},
-          {opacity: .64, transform: 'scale(1.05)', offset: .38},
-          {opacity: .34, transform: 'scale(1.4)', offset: .7},
-          {opacity: 0, transform: 'scale(1.65)', offset: 1}
+          {opacity: 0, offset: 0},
+          {opacity: .12, offset: .12},
+          {opacity: .72, offset: .42},
+          {opacity: .32, offset: .73},
+          {opacity: 0, offset: 1}
         ], {duration: 4100, easing}),
         animate(pages.verse, [
           {opacity: 0, offset: 0}, {opacity: .3, offset: .12},
