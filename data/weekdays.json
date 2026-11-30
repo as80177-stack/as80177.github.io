@@ -1152,7 +1152,22 @@
         {
           "id": "monday",
           "label": "星期一",
-          "homilies": []
+          "homilies": [
+            {
+              "title": "百夫長的信德（路加福音 7:1–10）",
+              "content": "在基督信仰裡面中，其中在現世非常重要的一點就是在於相信。這相信在於對主的許諾一定會成就。\n\n一開始我們還不能愛耶穌，首先就在於我們聽到了其他人的見證與傳教。又或著經由父母的領洗，從小就知道有耶穌這位天主。但如果信德不加以培養的話，那麼這相信就會越來越薄弱。以至於到後面，就不會再去相信耶穌了。而也不會去愛耶穌，更不會去想耶穌會給我們甚麼幫助。\n\n今天，耶穌稱讚了那位百夫長說，「連在以色列，我也沒有見過這樣大的信德。」對耶穌而言，這就是這位外邦人最大的優點。其他人稱讚他說︰「他愛護我們的民族，又給我們建築了會堂」，把焦點放在他的功勞，但耶穌看得更深透，喜歡的是百夫長的信德；他完全相信因耶穌的「一句話」，\n\n生病的僕人就會痊瘉，就是相信，只要耶穌願意，什麼事都能成就。很多時候，當我們面對逆境或不順心的情況時，首先就會否認天主的善意，或否認祂的存在，也可能會否認祂的能力，認為祂能力不足。\n\n我們很少會停下來說，「主，若是祢願意事情這樣發生，那就照祢的意願吧！我都接受。」\n\n人從創世以來的危機就是想變成神，想掌管一切；這也就是原罪的基本根源，而人心內都隱藏著這個陰影。信德則能讓我們成為人，成為神的手下，成為天主的子女，所以耶穌看到了這百夫長純潔的心，也因此讚美他。其實，我們每次參加彌撒都會重複百夫長的話，在領聖體前會說，「主，我當不起祢到我心裡來。只要祢說一句話，我的靈魂就會痊瘉。」讓我們誠心誠意地對耶穌聖體說這話，但即使是糊裡糊塗地領受了祂，善良的耶穌還是默默地住在我們內，等待我們醒來的一天。",
+              "original_language": "zh",
+              "year_annotation": 2023,
+              "uploaded_at": "2026-11-30T17:27:41+08:00",
+              "translations": {
+                "en": {
+                  "title": "The Faith of the Centurion (Luke 7:1–10)",
+                  "content": "In the Christian faith, a crucial part is about trust in God. This belief is in the promises made by the Lord and trusting that they will come true. Initially, we may not love Jesus. We first hear about Him through testimonies from others or teachings, or we know about Jesus from a young age because our parents baptized us.\n\nHowever, if we don't nurture our faith, it can weaken over time, leading us to stop believing and loving Jesus, or even thinking about how He can help us.\n\nToday, Jesus praised a centurion, saying, \"I tell you, not even in Israel have I found faith like this.\" To Jesus, this was the centurion's best quality. While others praised him for his deeds, like building a synagogue, Jesus saw deeper and appreciated his faith.\n\nThe centurion believed that just a single word from Jesus could heal his sick servant. He believed that anything was possible if Jesus willed it. Often, when facing challenges, our first reaction might be to doubt God's intentions, existence, or power. Rarely do we say, \"Lord, if this is your will, then let it be. I accept it.\"\n\nSince the beginning of time, humanity's crisis has been the desire to become like God, to control everything. This is the root of original sin, a shadow lurking in every heart. Faith allows us to be humans, to be under God's hand, to be His children. So when Jesus saw the pure heart of the centurion, He praised him.\n\nEvery time we attend Mass, we repeat the centurion's words before receiving communion: \"Lord, I am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.\" Let's genuinely say this to the Holy Eucharist. Even if we receive Him without understanding, the kind Jesus stays within us, waiting for our awakening.\n\nMay the intercession of the Blessed Virgin strengthen our faith, so that through belief, we may receive God's praise and consolation."
+                }
+              },
+              "liturgical_parity": "odd"
+            }
+          ]
         },
         {
           "id": "tuesday",
