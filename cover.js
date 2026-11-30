@@ -126,7 +126,7 @@
       const easing = 'cubic-bezier(.42,0,.58,1)';
       const flights = [
         {delay: 650, wingBeat: 1450, pan: -.8, points: [[0,0,3],[-1,-1,4],[-4,-3,5],[-10,-7,6],[-23,-16,8],[-65,-45,10]]},
-        {delay: 1150, wingBeat: 1550, pan: .8, points: [[0,0,-3],[1,-1,-4],[4,-2,-5],[11,-6,-6],[24,-13,-8],[65,-35,-10]]},
+        {delay: 1150, wingBeat: 1550, pan: .8, points: [[0,0,-3],[2,-2,-4],[7,-6,-5],[16,-12,-6],[33,-23,-8],[65,-42,-10]]},
         {delay: 1650, wingBeat: 1500, pan: .2, points: [[0,0,0],[0,-1,-1],[1,-5,-2],[2,-13,-3],[4,-32,-4],[7,-76,-5]]}
       ];
       // Vary each route slightly per entry, but only once before interpolation;
@@ -166,6 +166,8 @@
           const naturalHeading = index === 0 ? -105 : -75;
           let facing = ((heading - naturalHeading + 540) % 360) - 180;
           facing = Math.max(-65, Math.min(65, facing)) + bank * .1;
+          // Give the right-hand bird a gentler bank as it gains speed.
+          if (index === 1) facing *= .45;
           // Perspective approach: each unit of forward travel grows more visible.
           const scale = .1 / (1 - .895 * progress);
           const opacity = smoothStep(progress / .14) * (1 - smoothStep((progress - .82) / .18));
