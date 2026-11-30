@@ -144,8 +144,7 @@
           birds: flights.map(path => ({delay: path.delay, period: path.wingBeat, duration: 2700, pan: path.pan, strokePhase: .35}))
         }}));
       }
-      const rifts = door.querySelectorAll('.dove-rift');
-      const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).flatMap((dove, index) => {
+      const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).map((dove, index) => {
         const path = flights[index];
         // Blend adjacent anatomical poses instead of stepping/cutting frames.
         // One slow continuous stroke and recovery; no skipped reverse poses.
@@ -158,7 +157,6 @@
             delay: path.delay, easing: 'linear', fill: 'both'
           }).catch(() => {});
         });
-        const wake = [];
         const route = Array.from({length: 65}, (_, frame) => {
           const progress = frame / 64;
           const [x,y,bank] = flightPoint(path.points, progress);
@@ -174,21 +172,29 @@
           const scale = .1 / (1 - .895 * progress);
           const opacity = smoothStep(progress / .14) * (1 - smoothStep((progress - .82) / .18));
           const position = `translate(-50%,-50%) translate(${x.toFixed(4)}vw,${y.toFixed(4)}vh)`;
-          // Start after takeoff and point the tear back along the flight path.
-          const wakeScale = .14 + .64 * progress;
-          wake.push({
-            opacity: opacity * .88 * smoothStep((progress - .2) / .18),
-            offset: progress,
-            transform: `${position} rotate(${(heading + 90).toFixed(3)}deg) translateY(${(wakeScale * 63).toFixed(2)}%) scale(${(.7 * wakeScale).toFixed(4)},${wakeScale.toFixed(4)})`
-          });
           return {
             opacity, offset: progress,
             transform: `${position} scale(${scale.toFixed(5)}) rotate(${facing.toFixed(3)}deg)`
           };
         });
-        const timing = {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'};
-        return [animate(dove, route, timing), animate(rifts[index], wake, timing)];
+        return animate(dove, route, {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'});
       });
+      if (doveFlights.length) {
+        // Open with the first visible bird, then narrow the opening before fading the seam.
+        const riftFrames = [
+          {offset: 0, width: .018, height: .76, opacity: 0, easing: 'cubic-bezier(.16,1,.3,1)'},
+          {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
+          {offset: .34, width: .9, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
+          {offset: .9, width: .035, height: .99, opacity: .92, easing: 'ease-out'},
+          {offset: 1, width: .008, height: .95, opacity: 0}
+        ].map(({width, height, ...frame}) => ({
+          ...frame,
+          transform: `translate(-50%,-50%) rotate(9deg) scale(${width},${height})`
+        }));
+        doveFlights.push(animate(door.querySelector('.dove-rift'), riftFrames, {
+          duration: 3250, delay: flights[0].delay + 110, fill: 'both'
+        }));
+      }
       await Promise.all([
         ...doveFlights,
         animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 4100, easing}),
