@@ -194,8 +194,8 @@
         const angle = [-39, 38, -8][index];
         const riftFrames = [
           {offset: 0, width: .025, height: .12, opacity: 0, easing: 'ease-in-out'},
-          {offset: .065, width: .09, height: .89, opacity: .18, easing: 'ease-in-out'},
-          {offset: .13, width: 1, height: 1, opacity: .54, easing: 'ease-in-out'},
+          {offset: .065, width: .12, height: .89, opacity: .66, easing: 'ease-in-out'},
+          {offset: .13, width: 1, height: 1, opacity: .76, easing: 'ease-in-out'},
           {offset: .25, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
           {offset: .54, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
           {offset: .94, width: 1, height: 1, opacity: .55, easing: 'ease-out'},
@@ -209,12 +209,20 @@
         const contract = (length, width) =>
           `${projection} rotate(12deg) scale(${length},${width}) rotate(-12deg)`;
         const closingFrames = [
-          {offset: 0, transform: contract(1, 1), opacity: 1},
+          {offset: 0, transform: contract(1, 1), opacity: 0},
+          {offset: .065, transform: contract(1, 1), opacity: 0, easing: 'ease-in-out'},
+          {offset: .15, transform: contract(1, 1), opacity: 1},
           {offset: .54, transform: contract(1, 1), opacity: 1, easing: 'cubic-bezier(.35,0,.7,.6)'},
           {offset: .94, transform: contract(.54, .07), opacity: .8, easing: 'ease-out'},
           {offset: 1, transform: contract(.4, .025), opacity: 0}
         ];
         const timing = {duration: 2900, delay: flights[index].delay - 390, fill: 'both'};
+        const chargeFrames = [
+          {offset: 0, opacity: 0, transform: `${projection} translateX(-9%) scale(.35)`},
+          {offset: .043, opacity: .64, transform: `${projection} translateX(5%) scale(.84)`, easing: 'ease-in-out'},
+          {offset: .075, opacity: 1, transform: `${projection} translateX(-2%) scale(1)`, easing: 'ease-out'},
+          {offset: .16, opacity: 0, transform: `${projection} translateX(0) scale(1)`}
+        ];
         const pullFrames = [
           {offset: 0, opacity: 0, transform: `${projection} scale(1)`},
           {offset: .54, opacity: 0, transform: `${projection} scale(1)`},
@@ -224,6 +232,7 @@
         ];
         return Promise.all([
           animate(rift, riftFrames, timing),
+          animate(rift.querySelector('.rift-charge'), chargeFrames, timing),
           animate(rift.querySelector('.rift-art'), closingFrames, timing),
           animate(rift.querySelector('.rift-pull'), pullFrames, timing)
         ]);
