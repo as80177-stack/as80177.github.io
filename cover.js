@@ -124,10 +124,11 @@
       // place before they open, avoiding a white frame between the two pages.
       showPage('verse', true, false);
       const easing = 'cubic-bezier(.42,0,.58,1)';
+      const flightDuration = 2350;
       const flights = [
-        {delay: 650, wingBeat: 1450, pan: -.8, points: [[0,0,3],[-1,-1,4],[-4,-3,5],[-10,-7,6],[-23,-16,8],[-65,-45,10]]},
-        {delay: 1150, wingBeat: 1550, pan: .8, points: [[0,0,-3],[2,-2,-4],[7,-6,-5],[16,-12,-6],[33,-23,-8],[65,-42,-10]]},
-        {delay: 1650, wingBeat: 1500, pan: .2, points: [[0,0,0],[0,-1,-1],[1,-5,-2],[2,-13,-3],[4,-32,-4],[7,-76,-5]]}
+        {delay: 1450, wingBeat: 1450, pan: -.8, points: [[0,0,3],[-1,-1,4],[-4,-3,5],[-10,-7,6],[-23,-16,8],[-65,-45,10]]},
+        {delay: 1750, wingBeat: 1550, pan: .8, points: [[0,0,-3],[2,-2,-4],[7,-6,-5],[16,-12,-6],[33,-23,-8],[65,-42,-10]]},
+        {delay: 1950, wingBeat: 1500, pan: .2, points: [[0,0,0],[0,-1,-1],[1,-5,-2],[2,-13,-3],[4,-32,-4],[7,-76,-5]]}
       ];
       // Vary each route slightly per entry, but only once before interpolation;
       // never add per-frame randomness that would make the birds tremble.
@@ -141,7 +142,7 @@
       });
       if (doveArtworkReady && document.getElementById('entranceSound').checked) {
         window.dispatchEvent(new CustomEvent('dove-wing-sound', {detail: {
-          birds: flights.map(path => ({delay: path.delay, period: path.wingBeat, duration: 2700, pan: path.pan, strokePhase: .35}))
+          birds: flights.map(path => ({delay: path.delay, period: path.wingBeat, duration: flightDuration, pan: path.pan, strokePhase: .35}))
         }}));
       }
       const rifts = [...door.querySelectorAll('.dove-rift')];
@@ -157,7 +158,7 @@
           animate(layer, poses.map(([frame, offset]) => ({
             opacity: frame === pose ? 1 : 0, offset, easing: 'ease-in-out'
           })), {
-            duration: path.wingBeat, iterations: Math.ceil(2700 / path.wingBeat),
+            duration: path.wingBeat, iterations: Math.ceil(flightDuration / path.wingBeat),
             delay: path.delay, easing: 'linear', fill: 'both'
           }).catch(() => {});
         });
@@ -181,7 +182,7 @@
             transform: `${position} scale(${scale.toFixed(5)}) rotate(${facing.toFixed(3)}deg)`
           };
         });
-        return animate(dove, route, {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'});
+        return animate(dove, route, {duration: flightDuration, delay: path.delay, easing: 'linear', fill: 'both'});
       });
       const riftFlights = doveFlights.length ? rifts.map((rift, index) => {
         // Open the rift before its bird appears and keep it open through takeoff.
@@ -190,20 +191,20 @@
           {offset: 0, width: .025, height: .12, opacity: 0, easing: 'cubic-bezier(.2,.75,.3,1)'},
           {offset: .065, width: .09, height: .89, opacity: .95, easing: 'cubic-bezier(.16,1,.3,1)'},
           {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
-          {offset: .48, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
+          {offset: .54, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
           {offset: .94, width: .035, height: .99, opacity: .92, easing: 'ease-out'},
           {offset: 1, width: .008, height: .95, opacity: 0}
         ].map(({width, height, ...frame}) => ({
           ...frame,
           transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${width},${height})`
         }));
-        return animate(rift, riftFrames, {duration: 2950, delay: flights[index].delay - 390, fill: 'both'});
+        return animate(rift, riftFrames, {duration: 2900, delay: flights[index].delay - 390, fill: 'both'});
       }) : [];
       await Promise.all([
         ...doveFlights,
         ...riftFlights,
-        animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 4100, easing}),
-        animate(door.querySelector('.door-right'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 4100, easing}),
+        animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 2700, easing: 'ease-out'}),
+        animate(door.querySelector('.door-right'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 2700, easing: 'ease-out'}),
         animate(door.querySelector('.door-gateway'), [{transform: 'scale(1)'}, {transform: 'scale(1.08)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-threshold-light'), [
           {opacity: 0, offset: 0}, {opacity: .8, offset: .16},
