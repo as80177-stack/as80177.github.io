@@ -28,7 +28,7 @@
   height: calc(var(--rift-length) * 1dvh);
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 6px #8ed6ff) drop-shadow(0 0 22px #246edc);
+  filter: drop-shadow(0 0 7px #8ed6ffa6) drop-shadow(0 0 22px #246edc66);
 }
 .rift-left {
   left: 33%;
@@ -64,7 +64,7 @@
   inset: 0;
 }
 .dove-rift::before {
-  background: linear-gradient(100deg, #1878e5, #b4e7ff 34%, #fff 48%, #bdedff 63%, #1d76e9);
+  background: linear-gradient(100deg, #3a79bd, #abd6ef 34%, #f1f9ff 48%, #b5def5 63%, #427cbd);
   clip-path: var(--rift-edge);
 }
 .dove-rift::after {

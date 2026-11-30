@@ -188,11 +188,12 @@
         // Open the rift before its bird appears and keep it open through takeoff.
         const angle = [-39, 38, -8][index];
         const riftFrames = [
-          {offset: 0, width: .025, height: .12, opacity: 0, easing: 'cubic-bezier(.2,.75,.3,1)'},
-          {offset: .065, width: .09, height: .89, opacity: .95, easing: 'cubic-bezier(.16,1,.3,1)'},
-          {offset: .13, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
-          {offset: .54, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
-          {offset: .94, width: .035, height: .99, opacity: .92, easing: 'ease-out'},
+          {offset: 0, width: .025, height: .12, opacity: 0, easing: 'ease-in-out'},
+          {offset: .065, width: .09, height: .89, opacity: .18, easing: 'ease-in-out'},
+          {offset: .13, width: 1, height: 1, opacity: .54, easing: 'ease-in-out'},
+          {offset: .25, width: .99, height: 1, opacity: .88, easing: 'ease-in-out'},
+          {offset: .54, width: .94, height: 1, opacity: .88, easing: 'cubic-bezier(.42,0,.48,1)'},
+          {offset: .94, width: .035, height: .99, opacity: .35, easing: 'ease-out'},
           {offset: 1, width: .008, height: .95, opacity: 0}
         ].map(({width, height, ...frame}) => ({
           ...frame,
@@ -218,8 +219,8 @@
         ], {duration: 4100, easing}),
         animate(door.querySelector('.door-sunlight'), [
           {opacity: 0, transform: 'scale(.08)', offset: 0},
-          {opacity: .45, transform: 'scale(.36)', offset: .12},
-          {opacity: .8, transform: 'scale(1.05)', offset: .38},
+          {opacity: .2, transform: 'scale(.36)', offset: .12},
+          {opacity: .64, transform: 'scale(1.05)', offset: .38},
           {opacity: .34, transform: 'scale(1.4)', offset: .7},
           {opacity: 0, transform: 'scale(1.65)', offset: 1}
         ], {duration: 4100, easing}),
