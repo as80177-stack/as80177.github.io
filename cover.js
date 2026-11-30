@@ -144,7 +144,8 @@
           birds: flights.map(path => ({delay: path.delay, period: path.wingBeat, duration: 2700, pan: path.pan, strokePhase: .35}))
         }}));
       }
-      const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).map((dove, index) => {
+      const rifts = door.querySelectorAll('.dove-rift');
+      const doveFlights = (doveArtworkReady ? [...door.querySelectorAll('.entry-dove')] : []).flatMap((dove, index) => {
         const path = flights[index];
         // Blend adjacent anatomical poses instead of stepping/cutting frames.
         // One slow continuous stroke and recovery; no skipped reverse poses.
@@ -157,6 +158,7 @@
             delay: path.delay, easing: 'linear', fill: 'both'
           }).catch(() => {});
         });
+        const wake = [];
         const route = Array.from({length: 65}, (_, frame) => {
           const progress = frame / 64;
           const [x,y,bank] = flightPoint(path.points, progress);
@@ -171,22 +173,24 @@
           // Perspective approach: each unit of forward travel grows more visible.
           const scale = .1 / (1 - .895 * progress);
           const opacity = smoothStep(progress / .14) * (1 - smoothStep((progress - .82) / .18));
+          const position = `translate(-50%,-50%) translate(${x.toFixed(4)}vw,${y.toFixed(4)}vh)`;
+          // Start after takeoff and point the tear back along the flight path.
+          const wakeScale = .14 + .64 * progress;
+          wake.push({
+            opacity: opacity * .88 * smoothStep((progress - .2) / .18),
+            offset: progress,
+            transform: `${position} rotate(${(heading + 90).toFixed(3)}deg) translateY(${(wakeScale * 63).toFixed(2)}%) scale(${(.7 * wakeScale).toFixed(4)},${wakeScale.toFixed(4)})`
+          });
           return {
             opacity, offset: progress,
-            transform: `translate(-50%,-50%) translate(${x.toFixed(4)}vw,${y.toFixed(4)}vh) scale(${scale.toFixed(5)}) rotate(${facing.toFixed(3)}deg)`
+            transform: `${position} scale(${scale.toFixed(5)}) rotate(${facing.toFixed(3)}deg)`
           };
         });
-        return animate(dove, route, {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'});
+        const timing = {duration: 2700, delay: path.delay, easing: 'linear', fill: 'both'};
+        return [animate(dove, route, timing), animate(rifts[index], wake, timing)];
       });
       await Promise.all([
         ...doveFlights,
-        animate(door.querySelector('.door-rift'), [
-          {opacity: 0, transform: 'scale(.045,.18)', offset: 0},
-          {opacity: .78, transform: 'scale(.12,.68)', offset: .24},
-          {opacity: 1, transform: 'scale(.65,.95)', offset: .52},
-          {opacity: .78, transform: 'scale(1,1.02)', offset: .76},
-          {opacity: 0, transform: 'scale(1.28,1.08)', offset: 1}
-        ], {duration: 2350, delay: 230, easing, fill: 'both'}),
         animate(door.querySelector('.door-left'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-right'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 4100, easing}),
         animate(door.querySelector('.door-gateway'), [{transform: 'scale(1)'}, {transform: 'scale(1.08)'}], {duration: 4100, easing}),
