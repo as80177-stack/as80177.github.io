@@ -1224,7 +1224,22 @@
         {
           "id": "friday",
           "label": "星期五",
-          "homilies": []
+          "homilies": [
+            {
+              "title": "領受恩寵與悔改（路加福音 10:13–16）",
+              "content": "以公司來說，當事業規模變大時，其影響範疇和潛在風險也會增加。就是說，公司好比我們人的靈魂，當恩寵領受越多。仇敵魔鬼也越要影響我們，若不加以培養後果將不堪設想。\n\n這不僅僅涉及到具體的人，更多的是整體的市場環境、監管環境、政治環境等。總的來說，大型企業所面對的挑戰和風險可能更加多元和複雜，關於競爭對手與對市場不斷的進步都要更熟悉才能穩定公司。\n\n今天的福音中，耶穌譴責了苛辣匝因與貝特賽達、葛法翁。因為這幾個地方都是耶穌施行仁慈最大的地方。有相當多的奇蹟在這些地方實現，但人們好像覺得這些奇蹟不足以使它們悔改，致使耶穌要他們知道。天主所做的好事情，之後將會成為審判的標記。而對於葛法翁更是難過，因為那裡的人以為受到了尊敬，但在他們心中，卻不是信主的人。這尊敬若不實現出來，後果只能是毀滅。\n\n最後，這裡有兩件事要反省，第一領受恩寵的人。要了解主的恩寵是為了人們的悔改，若不小心以為恩寵能隨時就有，那就中了魔鬼的詭計，之後我們的恩寵將會變成審判我們的負擔。\n\n第二，關於善人的祈禱。耶穌對於他們的譴責不只是責備。更多的是慈愛。也提醒我們對於那些不悔改的人，替他們做補贖是多麼必要，為了他們哀哭、為了他們而痛苦。把這些補贖若交給了主，就能是一種對麻木不忍者的一種解藥。\n\n願聖母讓我們認清自己，把心中那堅硬的部分破碎，為的是悔改與救恩。",
+              "original_language": "zh",
+              "year_annotation": 2023,
+              "uploaded_at": "2026-11-30T17:34:03+08:00",
+              "translations": {
+                "en": {
+                  "title": "Receiving Grace and Repenting (Luke 10:13–16)",
+                  "content": "For a company, as it grows in size, its scope of influence and potential risks increase. In a way, it's like our souls. The more blessings we receive, the more the devil wants to sway us. If we don't nurture it properly, the consequences could be unimaginable\n\nFrom today's gospel:\n\n\"Jesus reprimanded Chorazin, Bethsaida, and Capernaum. These were places where He had shown immense mercy. Numerous miracles occurred there, but it seemed as if these wonders weren't enough for them to repent. Jesus wanted them to know that God's good deeds would later become a benchmark for judgment. It's especially saddening about Capernaum, as people there felt esteemed, yet in their hearts, they didn't believe in the Lord. If this esteem isn't manifested, the only result would be destruction.\"\n\nThere are two things to think about.\n\nFirstly, those who receive grace need to understand it's given for their repentance. If one carelessly assumes grace is always available, they're falling into the devil's trap, and that grace might become a burden in judgment.\n\nSecondly, about prayers for the righteous. Jesus' reproach is not just a rebuke but an act of immense love. It reminds us of the importance of making atonements for those who refuse to repent, to mourn for them, to suffer for their sake. Offering these atonements to the Lord can be an antidote for those who are insensitive.\"\n\n\"May the Virgin Mary help us see our true selves, shatter the hardened parts of our heart for the sake of repentance and salvation.\""
+                }
+              },
+              "liturgical_parity": "odd"
+            }
+          ]
         },
         {
           "id": "saturday",
