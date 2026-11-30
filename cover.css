@@ -71,6 +71,16 @@
   --rift-turn: -110deg;
   --rift-tilt: -5deg;
 }
+@property --rift-band {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 70%;
+}
+@property --rift-draw {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
 .rift-art {
   position: absolute;
   top: 50%;
@@ -79,8 +89,16 @@
   height: var(--rift-width);
   max-width: none;
   object-fit: fill;
+  --rift-band: 70%;
+  --rift-draw: 1;
+  --rift-feather: min(16%, calc(1% + var(--rift-band) * .6));
+  mask-image: linear-gradient(192deg,
+    transparent calc(44% - var(--rift-band) - var(--rift-feather)),
+    #000 calc(44% - var(--rift-band)),
+    #000 calc(44% + var(--rift-band)),
+    transparent calc(44% + var(--rift-band) + var(--rift-feather)));
   transform: translate(-50%, -50%) perspective(750px) rotateY(var(--rift-tilt))
-    rotate(var(--rift-turn)) scaleX(var(--rift-mirror, 1));
+    rotate(var(--rift-turn)) scaleX(var(--rift-mirror, 1)) scaleX(var(--rift-draw));
 }
 .door-doves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .entry-dove{position:absolute;left:50%;top:49%;width:clamp(336px,102vw,504px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.04);will-change:transform,opacity;filter:drop-shadow(0 2px 2px #30607b26)}
