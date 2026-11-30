@@ -196,15 +196,32 @@
           {offset: 0, width: .025, height: .12, opacity: 0, easing: 'ease-in-out'},
           {offset: .065, width: .09, height: .89, opacity: .18, easing: 'ease-in-out'},
           {offset: .13, width: 1, height: 1, opacity: .54, easing: 'ease-in-out'},
-          {offset: .25, width: .99, height: 1, opacity: 1, easing: 'ease-in-out'},
-          {offset: .54, width: .94, height: 1, opacity: 1, easing: 'cubic-bezier(.42,0,.48,1)'},
-          {offset: .94, width: .035, height: .99, opacity: .35, easing: 'ease-out'},
-          {offset: 1, width: .008, height: .95, opacity: 0}
+          {offset: .25, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
+          {offset: .54, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
+          {offset: .94, width: 1, height: 1, opacity: .35, easing: 'ease-out'},
+          {offset: 1, width: 1, height: 1, opacity: 0}
         ].map(({width, height, ...frame}) => ({
           ...frame,
           transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${width},${height})`
         }));
-        return animate(rift, riftFrames, {duration: 2900, delay: flights[index].delay - 390, fill: 'both'});
+        // Trace the seam in artwork coordinates, including on the mirrored rift.
+        const seam = [[0, 20], [25, 31], [50, 45], [70, 55], [100, 55]];
+        const aperture = halfWidth => {
+          const top = seam.map(([x, y]) => `${x}% ${Math.max(0, y - halfWidth)}%`);
+          const bottom = seam.slice().reverse().map(([x, y]) => `${x}% ${Math.min(100, y + halfWidth)}%`);
+          return `polygon(${[...top, ...bottom].join(', ')})`;
+        };
+        const closingFrames = [
+          {offset: 0, clipPath: aperture(100)},
+          {offset: .54, clipPath: aperture(100), easing: 'ease-in-out'},
+          {offset: .83, clipPath: aperture(23), easing: 'ease-out'},
+          {offset: 1, clipPath: aperture(0)}
+        ];
+        const timing = {duration: 2900, delay: flights[index].delay - 390, fill: 'both'};
+        return Promise.all([
+          animate(rift, riftFrames, timing),
+          animate(rift.querySelector('.rift-art'), closingFrames, timing)
+        ]);
       }) : [];
       if (riftFlights.length) {
         riftFlights.push(animate(door.querySelector('.rift-atmosphere'), [
