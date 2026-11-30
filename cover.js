@@ -129,11 +129,11 @@
       // place before they open, avoiding a white frame between the two pages.
       showPage('verse', true, false);
       const easing = 'cubic-bezier(.42,0,.58,1)';
-      const flightDuration = 2350;
+      const flightDuration = 2250;
       const flights = [
-        {delay: 1450, wingBeat: 1450, pan: -.8, points: [[0,0,3],[-1,-1,4],[-4,-3,5],[-10,-7,6],[-23,-16,8],[-65,-45,10]]},
-        {delay: 1750, wingBeat: 1550, pan: .8, points: [[0,0,-3],[2,-2,-4],[7,-6,-5],[16,-12,-6],[33,-23,-8],[65,-42,-10]]},
-        {delay: 1950, wingBeat: 1500, pan: .2, points: [[0,0,0],[0,-1,-1],[1,-5,-2],[2,-13,-3],[4,-32,-4],[7,-76,-5]]}
+        {delay: 1550, wingBeat: 1450, pan: -.8, points: [[0,0,3],[-1,-1,4],[-4,-3,5],[-10,-7,6],[-23,-16,8],[-65,-45,10]]},
+        {delay: 1850, wingBeat: 1550, pan: .8, points: [[0,0,-3],[2,-2,-4],[7,-6,-5],[16,-12,-6],[33,-23,-8],[65,-42,-10]]},
+        {delay: 2050, wingBeat: 1500, pan: .2, points: [[0,0,0],[0,-1,-1],[1,-5,-2],[2,-13,-3],[4,-32,-4],[7,-76,-5]]}
       ];
       // Vary each route slightly per entry, but only once before interpolation;
       // never add per-frame randomness that would make the birds tremble.
@@ -192,12 +192,19 @@
       const riftFlights = doveFlights.length && riftArtworkReady ? rifts.map((rift, index) => {
         // Open the rift before its bird appears and keep it open through takeoff.
         const angle = [-39, 38, -8][index];
+        // Length develops before width, with no stop between the two movements.
+        const openingFrames = Array.from({length: 25}, (_, index) => {
+          const progress = index / 24;
+          const growth = smoothStep(progress);
+          return {
+            offset: .23 * progress,
+            width: .025 + .975 * growth ** 1.65,
+            height: .11 + .89 * growth ** .73,
+            opacity: smoothStep(progress / .66)
+          };
+        });
         const riftFrames = [
-          {offset: 0, width: .025, height: .12, opacity: 0, easing: 'ease-in-out'},
-          {offset: .075, width: .17, height: .46, opacity: .68, easing: 'ease-in-out'},
-          {offset: .12, width: .23, height: .52, opacity: .85, easing: 'cubic-bezier(.3,0,.23,1)'},
-          {offset: .17, width: 1, height: 1, opacity: .94, easing: 'ease-in-out'},
-          {offset: .25, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
+          ...openingFrames,
           {offset: .54, width: 1, height: 1, opacity: 1, easing: 'ease-in-out'},
           {offset: .94, width: 1, height: 1, opacity: .55, easing: 'ease-out'},
           {offset: 1, width: 1, height: 1, opacity: 0}
@@ -211,19 +218,18 @@
           `${projection} rotate(12deg) scale(${length},${width}) rotate(-12deg)`;
         const closingFrames = [
           {offset: 0, transform: contract(1, 1), opacity: 0},
-          {offset: .043, transform: contract(1, 1), opacity: 0, easing: 'ease-in-out'},
-          {offset: .075, transform: contract(1, 1), opacity: .7, easing: 'ease-in-out'},
-          {offset: .17, transform: contract(1, 1), opacity: 1},
+          {offset: .04, transform: contract(1, 1), opacity: 0, easing: 'ease-in-out'},
+          {offset: .14, transform: contract(1, 1), opacity: 1},
           {offset: .54, transform: contract(1, 1), opacity: 1, easing: 'cubic-bezier(.35,0,.7,.6)'},
           {offset: .94, transform: contract(.54, .07), opacity: .8, easing: 'ease-out'},
           {offset: 1, transform: contract(.4, .025), opacity: 0}
         ];
-        const timing = {duration: 3040, delay: flights[index].delay - 530, fill: 'both'};
+        const timing = {duration: 3160, delay: flights[index].delay - 750, fill: 'both'};
         const chargeFrames = [
           {offset: 0, opacity: 0, transform: `${projection} translateX(-9%) scale(.35)`},
-          {offset: .043, opacity: .64, transform: `${projection} translateX(5%) scale(.84)`, easing: 'ease-in-out'},
-          {offset: .075, opacity: 1, transform: `${projection} translateX(-2%) scale(1)`, easing: 'ease-out'},
-          {offset: .12, opacity: 0, transform: `${projection} translateX(0) scale(1)`}
+          {offset: .043, opacity: .68, transform: `${projection} translateX(-3%) scale(.75)`},
+          {offset: .09, opacity: .78, transform: `${projection} translateX(2%) scale(1)`, easing: 'ease-out'},
+          {offset: .215, opacity: 0, transform: `${projection} translateX(7%) scale(1)`}
         ];
         const pullFrames = [
           {offset: 0, opacity: 0, transform: `${projection} scale(1)`},
@@ -232,11 +238,24 @@
           {offset: .92, opacity: .48, transform: `${projection} scale(.12)`, easing: 'ease-out'},
           {offset: 1, opacity: 0, transform: `${projection} scale(.02)`}
         ];
+        const charge = rift.querySelector('.rift-charge');
+        const edgeFlights = [...charge.children].map((edge, index) => {
+          const direction = index === 0 ? -1 : 1;
+          const slide = (distance, separation) =>
+            `rotate(12deg) translate(${direction * distance}%, calc(var(--rift-width) * ${direction * separation}))`;
+          return animate(edge, [
+            {offset: 0, opacity: 0, transform: slide(-22, 0)},
+            {offset: .055, opacity: .58, transform: slide(-9, .006)},
+            {offset: .108, opacity: .85, transform: slide(10, .037)},
+            {offset: .2, opacity: 0, transform: slide(34, .13)}
+          ], timing);
+        });
         return Promise.all([
           animate(rift, riftFrames, timing),
-          animate(rift.querySelector('.rift-charge'), chargeFrames, timing),
+          animate(charge, chargeFrames, timing),
           animate(rift.querySelector('.rift-art'), closingFrames, timing),
-          animate(rift.querySelector('.rift-pull'), pullFrames, timing)
+          animate(rift.querySelector('.rift-pull'), pullFrames, timing),
+          ...edgeFlights
         ]);
       }) : [];
       if (riftFlights.length) {
