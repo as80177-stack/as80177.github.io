@@ -38,19 +38,21 @@
     .folder-button { display: flex; width: 100%; align-items: center; gap: .7rem; padding: 1rem 1.1rem; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; font: inherit; }
     .folder-button:hover { background: #fffaf0; }
     .folder-icon { font-size: 1.3rem; }
-    .folder-title { flex: 1; font-weight: 750; }
-    .chevron { transition: transform .18s; }
+    .folder-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 750; line-height: 1.4; }
+    .chevron { flex: none; transition: transform .18s; }
     .folder.open > .folder-button .chevron { transform: rotate(90deg); }
     .folder-content { display: none; padding: 0 1rem 1rem; }
-    .folder.open > .folder-content { display: grid; gap: .6rem; }
+    .folder.open > .folder-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
     .day { padding: .85rem 1rem; border-left: 4px solid #c4a45c; border-radius: 7px; background: #faf8f4; }
     .weekday { border-left-color: #7d9a83; }
     .day h3 { margin: 0 0 .35rem; font-size: 1rem; }
     .homily-card { overflow: hidden; margin-top: .6rem; border: 1px solid #ddd4c6; border-radius: 7px; background: #fff; }
-    .homily-toggle { display: flex; width: 100%; align-items: center; gap: .7rem; padding: .8rem; border: 0; color: inherit; background: #fff; text-align: left; cursor: pointer; font: inherit; }
+    .homily-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem .65rem; width: 100%; padding: .8rem; border: 0; color: inherit; background: #fff; text-align: left; cursor: pointer; font: inherit; }
     .homily-toggle:hover { background: #fffaf0; }
-    .homily-title { flex: 1; font-weight: 750; }
-    .homily-meta { color: #756d61; font-size: .82rem; }
+    .homily-title { grid-column: 1; grid-row: 1; overflow-wrap: anywhere; font-weight: 750; line-height: 1.4; }
+    .homily-meta { grid-column: 1; grid-row: 2; overflow-wrap: anywhere; color: #756d61; font-size: .82rem; }
+    .homily-meta:empty { display: none; }
+    .homily-toggle > .chevron { grid-column: 2; grid-row: 1 / span 2; }
     .homily-body { display: none; padding: 0 .8rem .9rem; border-top: 1px solid #eee7dd; }
     .homily-card.open .homily-body { display: block; }
     .homily-card.open .chevron { transform: rotate(90deg); }
@@ -62,7 +64,14 @@
     .keyword { display: inline-block; padding: .1rem .5rem; margin: .1rem .15rem 0 0; border-radius: 999px; background: #e9e4da; font-size: .8rem; }
     .message { padding: 2rem; color: #6d675e; text-align: center; }
     .error { color: #a32c2c; }
-    @media (max-width: 650px) { body { padding: 1rem; } .toolbar { grid-template-columns: 1fr; } .search { grid-column: auto; } }
+    @media (max-width: 650px) {
+      body { padding: 1rem; }
+      .toolbar { grid-template-columns: minmax(0, 1fr); }
+      .search { grid-column: auto; }
+      .folder-button { padding: .8rem; }
+      .folder-content { padding: 0 .55rem .65rem; }
+      .day { padding: .65rem; }
+    }
   </style>
 </head>
 <body>
